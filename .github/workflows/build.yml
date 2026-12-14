@@ -9,10 +9,15 @@ jobs:
         with:
           distribution: 'zulu'
           java-version: '17'
+          
+      - name: Generate Gradle Wrapper
+        run: gradle wrapper
+        
       - name: Build APK
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
+          
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
